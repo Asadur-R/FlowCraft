@@ -8,7 +8,6 @@ import {
   MiniMap,
   BackgroundVariant,
   type Node,
-  type Edge,
   Panel,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
@@ -22,7 +21,6 @@ import Link from 'next/link';
 import type { WorkflowNodeData } from '@/types/workflow';
 
 interface WorkflowCanvasProps {
-  workflowId: string;
   workflowName: string;
   onSave: () => Promise<void>;
   onExecute: () => Promise<void>;
@@ -31,7 +29,6 @@ interface WorkflowCanvasProps {
 }
 
 export function WorkflowCanvas({
-  workflowId,
   workflowName,
   onSave,
   onExecute,

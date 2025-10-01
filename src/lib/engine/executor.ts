@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { Prisma } from '@prisma/client';
 import { topologicalSort, getParentOutputs } from './graph';
 import { executeTriggerNode } from './node-handlers/trigger';
 import { executeActionNode } from './node-handlers/action';
@@ -100,8 +101,8 @@ export async function executeWorkflow(
           where: { id: nodeExecution.id },
           data: {
             status: 'COMPLETED',
-            output: output as any,
-            input: input as any,
+            output: output as Prisma.InputJsonValue,
+            input: input as Prisma.InputJsonValue,
             completedAt: new Date(),
             duration: nodeDuration,
           },

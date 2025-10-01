@@ -5,12 +5,14 @@ import { useRouter } from 'next/navigation';
 import { WorkflowCanvas } from '@/components/workflow/canvas';
 import { useWorkflowStore } from '@/stores/workflow-store';
 import { ReactFlowProvider } from '@xyflow/react';
+import type { Node, Edge } from '@xyflow/react';
+import type { WorkflowNodeData } from '@/types/workflow';
 
 interface EditorClientProps {
   workflowId: string;
   workflowName: string;
-  initialNodes: any[];
-  initialEdges: any[];
+  initialNodes: Node<WorkflowNodeData>[];
+  initialEdges: Edge[];
 }
 
 export default function EditorClient({
@@ -68,7 +70,7 @@ export default function EditorClient({
       });
 
       if (res.ok) {
-        const data = await res.json();
+        await res.json();
         router.push(`/runs`);
       }
     } catch (error) {
@@ -81,7 +83,6 @@ export default function EditorClient({
   return (
     <ReactFlowProvider>
       <WorkflowCanvas
-        workflowId={workflowId}
         workflowName={workflowName}
         onSave={handleSave}
         onExecute={handleExecute}

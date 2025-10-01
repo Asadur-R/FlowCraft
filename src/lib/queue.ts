@@ -1,4 +1,5 @@
 import { Queue } from 'bullmq';
+import Redis from 'ioredis';
 
 // ─── Queue Names ─────────────────────────────────────────────────────
 export const QUEUE_NAMES = {
@@ -11,7 +12,6 @@ let _workflowQueue: Queue | null = null;
 
 function getWorkflowQueue(): Queue {
   if (!_workflowQueue) {
-    const Redis = require('ioredis');
     const url = process.env.REDIS_URL || 'redis://localhost:6379';
     const connection = new Redis(url, {
       maxRetriesPerRequest: null,

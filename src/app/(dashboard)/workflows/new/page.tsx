@@ -29,7 +29,7 @@ export default function NewWorkflowPage() {
     try {
       // Get user's first project
       const projectsRes = await fetch('/api/workflows');
-      const projectData = await projectsRes.json();
+      await projectsRes.json();
 
       // Use the first available project or create workflow via a simplified endpoint
       const res = await fetch('/api/workflows', {

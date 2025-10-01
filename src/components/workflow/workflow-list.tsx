@@ -31,7 +31,6 @@ interface WorkflowListProps {
     projectId: string;
     projectName: string;
   }[];
-  projects: { id: string; name: string }[];
 }
 
 const triggerIcons: Record<string, React.ElementType> = {
@@ -40,7 +39,7 @@ const triggerIcons: Record<string, React.ElementType> = {
   SCHEDULE: Clock,
 };
 
-export function WorkflowListContent({ workflows, projects }: WorkflowListProps) {
+export function WorkflowListContent({ workflows }: WorkflowListProps) {
   return (
     <div className="space-y-6 fade-in">
       {/* Header */}

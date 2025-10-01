@@ -1,10 +1,10 @@
 'use client';
 
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+
 import { Badge } from '@/components/ui/badge';
 import { LayoutTemplate, Sparkles, Globe, FileText, Tags, Mail, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+
 
 const templates = [
   {

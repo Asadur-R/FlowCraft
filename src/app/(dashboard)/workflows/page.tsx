@@ -53,10 +53,5 @@ export default async function WorkflowsPage() {
     }))
   );
 
-  const projects = membership.workspace.projects.map((p) => ({
-    id: p.id,
-    name: p.name,
-  }));
-
-  return <WorkflowListContent workflows={workflows} projects={projects} />;
+  return <WorkflowListContent workflows={workflows} />;
 }
